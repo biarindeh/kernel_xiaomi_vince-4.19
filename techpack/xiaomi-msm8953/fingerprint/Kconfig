@@ -1,0 +1,17 @@
+source "techpack/xiaomi-msm8953/fingerprint/fpc/Kconfig"
+source "techpack/xiaomi-msm8953/fingerprint/fpc_ysl/Kconfig"
+source "techpack/xiaomi-msm8953/fingerprint/goodix/Kconfig"
+source "techpack/xiaomi-msm8953/fingerprint/goodix_ysl/Kconfig"
+source "techpack/xiaomi-msm8953/fingerprint/goodix_vince/Kconfig"
+
+config FINGERPRINT_MI8953
+ 	bool "control interface for Xiaomi MSM8953 fingerprint"
+ 	help
+	  Say Y here to enable control interface for Xiaomi MSM8953 fingerprint
+
+config FINGERPRINT_FORCE_REBOOT_MI8953
+	bool "Force reboot fingerprint hold"
+	depends on FINGERPRINT_MI8953
+	default y
+	help
+	  Reboot the system if a fingerprint press.
